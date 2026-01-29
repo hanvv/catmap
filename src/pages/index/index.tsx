@@ -38,6 +38,9 @@ export default function Index() {
      * 导航到猫咪位置 - 在地图上显示路线
      */
     const handleNavigateToCat = (cat: Cat) => {
+        console.log('=== handleNavigateToCat 被调用 ===');
+        console.log('猫咪:', cat.name);
+        console.log('坐标:', cat.lat, cat.lng);
         setNavigatingCat(cat);
         setSelectedCat(null); // 关闭详情卡片
         Taro.showToast({

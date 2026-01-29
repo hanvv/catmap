@@ -19,9 +19,11 @@ interface RoutePoint {
 
 /**
  * 解压腾讯地图返回的 polyline 坐标
- * 腾讯地图 WebService API 返回格式：
- * - 第一个点：[纬度, 经度] 是绝对坐标（原始值）
- * - 后续点：[纬度差值, 经度差值] 单位是 0.00001 度
+ * 
+ * 腾讯地图 polyline 压缩算法：
+ * - 坐标点是一维数组，两个元素为一组（纬度,经度）
+ * - 第一组值是浮点数，表示起点的绝对坐标（度数）
+ * - 后续值是整数差分（单位 10^-6 度）
  */
 const decompressPolyline = (polyline: number[]): RoutePoint[] => {
     const points: RoutePoint[] = [];
@@ -30,25 +32,33 @@ const decompressPolyline = (polyline: number[]): RoutePoint[] => {
         return points;
     }
 
-    // 第一个点是绝对坐标（原始格式，不需要转换）
-    let lat = polyline[0];
-    let lng = polyline[1];
+    // 添加调试日志
+    console.log('polyline 原始前5个值:', polyline.slice(0, 5));
+
+    // 第一组值是起点的绝对坐标（已经是度数格式）
+    // 需要转换为整数（乘以 1000000）以便后续累加
+    let lat = Math.round(polyline[0] * 1000000);
+    let lng = Math.round(polyline[1] * 1000000);
 
     points.push({
-        latitude: lat,
-        longitude: lng
+        latitude: lat / 1000000,
+        longitude: lng / 1000000
     });
 
-    // 后续点是相对于前一个点的差值（单位是 0.00001 度）
+    // 累加后续的差分值（从第2组开始）
     for (let i = 2; i < polyline.length; i += 2) {
-        const dLat = polyline[i] || 0;
-        const dLng = polyline[i + 1] || 0;
-        lat += dLat * 0.00001;
-        lng += dLng * 0.00001;
+        lat += polyline[i] || 0;
+        lng += polyline[i + 1] || 0;
         points.push({
-            latitude: lat,
-            longitude: lng
+            latitude: lat / 1000000,
+            longitude: lng / 1000000
         });
+    }
+
+    // 调试：打印第一个和最后一个点
+    if (points.length > 0) {
+        console.log('解压后第一个点:', points[0]);
+        console.log('解压后最后一个点:', points[points.length - 1]);
     }
 
     return points;
@@ -85,28 +95,37 @@ export const getWalkingRoute = async (
             const polyline = route.polyline || [];
 
             console.log('原始 polyline 长度:', polyline.length);
+            console.log('polyline 前10个值:', polyline.slice(0, 10));
+            console.log('polyline 后10个值:', polyline.slice(-10));
 
-            // 解压坐标
+            // 解压 polyline 坐标
             const points = decompressPolyline(polyline);
 
             console.log('解析后路线点数量:', points.length);
             if (points.length > 0) {
                 console.log('路线起点:', points[0]);
                 console.log('路线终点:', points[points.length - 1]);
-            }
-
-            if (points.length > 0) {
+                console.log('期望终点:', to);
                 return points;
             }
+
+            // polyline 为空，使用直线路线作为降级方案
+            console.log('polyline 为空，降级为直线路线');
+            return [
+                { latitude: from.latitude, longitude: from.longitude },
+                { latitude: to.latitude, longitude: to.longitude }
+            ];
         }
 
-        // API 返回错误信息
-        console.error('API 返回错误:', res.data.message || res.data.status);
+        // API 返回真正的错误（status 不为 0）
+        console.error('API 返回错误:', res.data.message, 'status:', res.data.status);
         throw new Error(res.data.message || '路线规划失败');
     } catch (error) {
         console.error('获取步行路线失败:', error);
+        console.error('错误详情:', JSON.stringify(error, null, 2));
 
         // 降级为简单的直线路线
+        console.log('降级为直线路线');
         return [
             { latitude: from.latitude, longitude: from.longitude },
             { latitude: to.latitude, longitude: to.longitude }

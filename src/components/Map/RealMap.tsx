@@ -90,6 +90,13 @@ export const RealMap: React.FC<RealMapProps> = ({ onCatSelect, navigateToCat }) 
         borderWidth: 2
     }] : [];
 
+    // 调试日志：检查 polyline 配置
+    console.log('=== RealMap 渲染调试 ===');
+    console.log('navigateToCat:', navigateToCat?.name);
+    console.log('routePoints 数量:', routePoints.length);
+    console.log('routePoints 内容:', JSON.stringify(routePoints.slice(0, 3)));
+    console.log('polyline 配置:', polyline.length > 0 ? JSON.stringify(polyline[0].points.slice(0, 3)) : '为空');
+
     useEffect(() => {
         const initMap = async () => {
             try {
