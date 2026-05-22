@@ -52,3 +52,24 @@
 
 下一步：
 - 迁移猫咪详情 bottom sheet 和 badge。
+
+## 2026-05-22 暂停恢复点
+
+当前 Git 状态：
+- 工作树：`D:/workspace/catmap/.worktrees/wxapp-migration`
+- 分支：`feature/wxapp-migration`
+- 最新提交：`85bb69e feat: migrate wxapp map view`
+
+已完成并提交：
+- 任务 1：小程序工程骨架和结构测试，提交 `fff8915`。
+- 任务 2：mock 数据和主页面状态，提交 `8e39ba1`。
+- 任务 3：地图页、猫咪 marker 和底部导航实现，提交 `85bb69e`。
+
+恢复后下一步：
+- 先对任务 3 执行规格符合性审查。
+- 规格审查通过后，再执行任务 3 代码质量审查。
+- 两阶段审查都通过后，再开始任务 4：迁移猫咪详情 bottom sheet 和 badge。
+
+验证状态：
+- 任务 3 实现子代理报告 `npm run test:wxapp` 通过（5 tests, 0 failures）。
+- 暂停前尚未由主会话完成任务 3 的两阶段审查。
