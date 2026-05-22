@@ -7,6 +7,18 @@
     </view>
   </block>
   <block wx:else>
-    <view class="app-screen"></view>
+    <view class="app-screen">
+      <view wx:if="{{view === 'map'}}" class="map-placeholder">
+        <view>Map view placeholder</view>
+      </view>
+
+      <view wx:if="{{view === 'journal'}}" class="journal-placeholder">
+        <view>Journal view placeholder</view>
+      </view>
+
+      <view wx:if="{{showDiscovery}}" class="discovery-placeholder">
+        <view>Discovery placeholder</view>
+      </view>
+    </view>
   </block>
 </view>

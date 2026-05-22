@@ -29,3 +29,14 @@
 
 下一步：
 - 迁移 mock 数据和页面状态。
+
+## 2026-05-22 任务 2 完成：mock 数据和主页面状态
+
+已完成：
+- 已创建 `wxapp/utils/constants.js`，迁移 `MOCK_CATS`、`USER_STATS` 和 `COLORS`。
+- 已接入主页面状态，包括加载、视图、猫列表、用户统计、选中猫、发现弹层和点赞状态。
+- 已在首页 WXML 添加地图、日记和发现弹层占位视图。
+- 已运行 `npm run test:wxapp`，结果通过（4 tests, 0 failures）。
+
+下一步：
+- 迁移地图页、marker 和底部导航。

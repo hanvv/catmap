@@ -34,3 +34,21 @@ test('app.json declares the index page and custom navigation', () => {
   assert.deepEqual(appJson.pages, ['pages/index/index']);
   assert.equal(appJson.window?.navigationStyle, 'custom');
 });
+
+test('mock constants expose cats, stats, and colors', async () => {
+  const { MOCK_CATS, USER_STATS, COLORS } = await import('../utils/constants.js');
+
+  assert.equal(MOCK_CATS.length, 3);
+  assert.equal(MOCK_CATS[0].name, 'Boss Orange');
+  assert.equal(MOCK_CATS[0].status, 'active');
+  assert.equal(USER_STATS.level, 'Cat Whisperer');
+  assert.equal(COLORS.primary, '#FF9F43');
+});
+
+test('index page declares map, journal, and discovery placeholders', () => {
+  const indexWxml = fs.readFileSync(path.join(wxappDir, 'pages/index/index.wxml'), 'utf8');
+
+  assert.match(indexWxml, /wx:if="{{view === 'map'}}"/);
+  assert.match(indexWxml, /wx:if="{{view === 'journal'}}"/);
+  assert.match(indexWxml, /showDiscovery/);
+});
