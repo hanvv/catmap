@@ -18,13 +18,13 @@ Page({
   },
 
   handleChangeView(event) {
-    const { view } = event.currentTarget.dataset;
+    const { view } = event.detail;
     this.setData({ view });
   },
 
   handleSelectCat(event) {
-    const { cat } = event.currentTarget.dataset;
-    this.setData({ selectedCat: cat });
+    const { id } = event.detail;
+    this.setData({ selectedCat: id });
   },
 
   handleCloseSheet() {

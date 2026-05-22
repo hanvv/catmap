@@ -1,0 +1,134 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.artistic-map {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #f2efe4;
+}
+
+.map-layer {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.water-main {
+  left: -12%;
+  top: 8%;
+  width: 62%;
+  height: 28%;
+  border-radius: 48% 52% 58% 42%;
+  background: rgba(163, 213, 219, 0.68);
+  transform: rotate(-10deg);
+  box-shadow: inset 0 0 0 4rpx rgba(255, 255, 255, 0.28);
+}
+
+.park {
+  background: rgba(177, 210, 145, 0.62);
+  border: 4rpx solid rgba(122, 153, 91, 0.2);
+}
+
+.park-a {
+  right: 6%;
+  top: 13%;
+  width: 34%;
+  height: 22%;
+  border-radius: 44% 56% 45% 55%;
+  transform: rotate(8deg);
+}
+
+.park-b {
+  left: 12%;
+  bottom: 14%;
+  width: 30%;
+  height: 18%;
+  border-radius: 55% 45% 52% 48%;
+  transform: rotate(-7deg);
+}
+
+.road {
+  background: rgba(150, 108, 76, 0.5);
+  border-radius: 999rpx;
+  box-shadow: 0 0 0 8rpx rgba(255, 255, 255, 0.28);
+}
+
+.road-a {
+  left: -8%;
+  top: 48%;
+  width: 116%;
+  height: 28rpx;
+  transform: rotate(-13deg);
+}
+
+.road-b {
+  left: 52%;
+  top: -8%;
+  width: 26rpx;
+  height: 118%;
+  transform: rotate(16deg);
+}
+
+.road-c {
+  left: 4%;
+  top: 74%;
+  width: 96%;
+  height: 22rpx;
+  transform: rotate(8deg);
+}
+
+.road-d {
+  left: 23%;
+  top: 10%;
+  width: 22rpx;
+  height: 76%;
+  transform: rotate(-23deg);
+}
+
+.building {
+  border: 4rpx solid rgba(93, 64, 55, 0.08);
+  border-radius: 20rpx;
+  box-shadow: 0 10rpx 24rpx rgba(93, 64, 55, 0.08);
+}
+
+.building-a {
+  right: 11%;
+  bottom: 27%;
+  width: 160rpx;
+  height: 120rpx;
+  background: rgba(239, 200, 154, 0.72);
+  transform: rotate(-5deg);
+}
+
+.building-b {
+  left: 45%;
+  top: 35%;
+  width: 140rpx;
+  height: 96rpx;
+  background: rgba(226, 178, 158, 0.68);
+  transform: rotate(9deg);
+}
+
+.building-c {
+  left: 8%;
+  top: 39%;
+  width: 128rpx;
+  height: 150rpx;
+  background: rgba(209, 190, 164, 0.72);
+  transform: rotate(4deg);
+}
+
+.map-grain {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgba(93, 64, 55, 0.05) 0 2rpx, transparent 3rpx),
+    radial-gradient(circle at 70% 65%, rgba(93, 64, 55, 0.04) 0 2rpx, transparent 3rpx);
+  background-size: 54rpx 54rpx, 72rpx 72rpx;
+  opacity: 0.55;
+  pointer-events: none;
+}

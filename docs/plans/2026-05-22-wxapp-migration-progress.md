@@ -40,3 +40,15 @@
 
 下一步：
 - 迁移地图页、marker 和底部导航。
+
+## 2026-05-22 任务 3 完成：地图页、marker 和底部导航
+
+已完成：
+- 已创建 `artistic-map`、`cat-marker` 和 `bottom-nav` 三个微信小程序组件。
+- 已在首页注册并渲染手绘地图、猫咪 marker 循环、顶部搜索行和底部导航。
+- 已接入组件事件：底部导航通过 `event.detail.view` 切换视图，猫咪 marker 通过 `event.detail.id` 选中猫咪。
+- 已补充地图页、marker 图层、搜索栏、底部导航入口和 journal / discovery 占位样式。
+- 已运行 `npm run test:wxapp`，结果通过（5 tests, 0 failures）。
+
+下一步：
+- 迁移猫咪详情 bottom sheet 和 badge。

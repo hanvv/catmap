@@ -1,0 +1,21 @@
+<view class="bottom-nav">
+  <button
+    class="nav-item {{currentView === 'map' ? 'active' : ''}}"
+    data-view="map"
+    bindtap="changeView"
+  >
+    <text class="nav-icon">⌖</text>
+    <text>Explore</text>
+  </button>
+
+  <button class="paw-button" bindtap="openDiscovery">🐾</button>
+
+  <button
+    class="nav-item {{currentView === 'journal' ? 'active' : ''}}"
+    data-view="journal"
+    bindtap="changeView"
+  >
+    <text class="nav-icon">☰</text>
+    <text>Journal</text>
+  </button>
+</view>

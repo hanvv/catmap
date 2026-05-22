@@ -1,0 +1,87 @@
+:host {
+  display: contents;
+}
+
+.cat-marker {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -50%);
+  animation: marker-bounce 2.4s ease-in-out infinite;
+}
+
+.marker-ring {
+  position: relative;
+  width: 92rpx;
+  height: 92rpx;
+  padding: 6rpx;
+  border-radius: 50%;
+  background: #FF9F43;
+  box-shadow: 0 12rpx 24rpx rgba(255, 159, 67, 0.28);
+}
+
+.cat-avatar,
+.cat-fallback {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid #FFFFFF;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: #FFF3E0;
+}
+
+.cat-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.status-dot {
+  position: absolute;
+  right: 4rpx;
+  bottom: 8rpx;
+  width: 22rpx;
+  height: 22rpx;
+  border: 4rpx solid #FFFFFF;
+  border-radius: 50%;
+  box-sizing: border-box;
+}
+
+.status-active {
+  background: #2ED573;
+}
+
+.status-sleeping {
+  background: #F6C85F;
+}
+
+.status-hidden {
+  background: #A4B0BE;
+}
+
+.cat-name {
+  margin-top: 8rpx;
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+  background: rgba(255, 255, 255, 0.92);
+  color: #5D4037;
+  font-size: 22rpx;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 8rpx 18rpx rgba(93, 64, 55, 0.14);
+}
+
+@keyframes marker-bounce {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) translateY(-8rpx);
+  }
+}

@@ -45,10 +45,33 @@ test('mock constants expose cats, stats, and colors', async () => {
   assert.equal(COLORS.primary, '#FF9F43');
 });
 
-test('index page declares map, journal, and discovery placeholders', () => {
+test('index page registers map marker and navigation components', () => {
+  const indexJson = JSON.parse(
+    fs.readFileSync(path.join(wxappDir, 'pages/index/index.json'), 'utf8'),
+  );
+
+  assert.equal(
+    indexJson.usingComponents?.['artistic-map'],
+    '../../components/artistic-map/artistic-map',
+  );
+  assert.equal(
+    indexJson.usingComponents?.['cat-marker'],
+    '../../components/cat-marker/cat-marker',
+  );
+  assert.equal(
+    indexJson.usingComponents?.['bottom-nav'],
+    '../../components/bottom-nav/bottom-nav',
+  );
+});
+
+test('index page renders map markers bottom nav and placeholders', () => {
   const indexWxml = fs.readFileSync(path.join(wxappDir, 'pages/index/index.wxml'), 'utf8');
 
   assert.match(indexWxml, /wx:if="{{view === 'map'}}"/);
+  assert.match(indexWxml, /<artistic-map/);
+  assert.match(indexWxml, /<cat-marker/);
+  assert.match(indexWxml, /wx:for="{{cats}}"/);
+  assert.match(indexWxml, /<bottom-nav/);
   assert.match(indexWxml, /wx:if="{{view === 'journal'}}"/);
   assert.match(indexWxml, /showDiscovery/);
 });

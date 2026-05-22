@@ -8,17 +8,38 @@
   </block>
   <block wx:else>
     <view class="app-screen">
-      <view wx:if="{{view === 'map'}}" class="map-placeholder">
-        <view>Map view placeholder</view>
+      <view wx:if="{{view === 'map'}}" class="map-view">
+        <artistic-map />
+        <view class="markers-layer">
+          <cat-marker
+            wx:for="{{cats}}"
+            wx:key="id"
+            cat="{{item}}"
+            bind:selectcat="handleSelectCat"
+          />
+        </view>
+        <view class="search-row">
+          <button class="avatar-button">🐱</button>
+          <view class="search-box">
+            <input class="search-input" placeholder="Search: Orange Boss..." />
+          </view>
+          <button class="filter-button">☰</button>
+        </view>
       </view>
 
       <view wx:if="{{view === 'journal'}}" class="journal-placeholder">
-        <view>Journal view placeholder</view>
+        <view class="placeholder-card">Journal view placeholder</view>
       </view>
 
       <view wx:if="{{showDiscovery}}" class="discovery-placeholder">
-        <view>Discovery placeholder</view>
+        <view class="placeholder-card">Discovery placeholder</view>
       </view>
     </view>
+
+    <bottom-nav
+      current-view="{{view}}"
+      bind:changeview="handleChangeView"
+      bind:opendiscovery="handleOpenDiscovery"
+    />
   </block>
 </view>

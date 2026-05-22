@@ -1,0 +1,13 @@
+<view class="artistic-map" aria-label="Hand drawn neighborhood map">
+  <view class="map-layer water water-main"></view>
+  <view class="map-layer park park-a"></view>
+  <view class="map-layer park park-b"></view>
+  <view class="map-layer road road-a"></view>
+  <view class="map-layer road road-b"></view>
+  <view class="map-layer road road-c"></view>
+  <view class="map-layer road road-d"></view>
+  <view class="map-layer building building-a"></view>
+  <view class="map-layer building building-b"></view>
+  <view class="map-layer building building-c"></view>
+  <view class="map-grain"></view>
+</view>

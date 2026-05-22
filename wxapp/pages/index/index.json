@@ -1,3 +1,7 @@
 {
-  "usingComponents": {}
+  "usingComponents": {
+    "artistic-map": "../../components/artistic-map/artistic-map",
+    "cat-marker": "../../components/cat-marker/cat-marker",
+    "bottom-nav": "../../components/bottom-nav/bottom-nav"
+  }
 }

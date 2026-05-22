@@ -1,0 +1,21 @@
+<view
+  class="cat-marker"
+  style="top: {{cat.lat}}%; left: {{cat.lng}}%;"
+  bindtap="handleTap"
+>
+  <view class="marker-ring">
+    <block wx:if="{{cat.avatar && !imageError}}">
+      <image
+        class="cat-avatar"
+        src="{{cat.avatar}}"
+        mode="aspectFill"
+        binderror="handleImageError"
+      />
+    </block>
+    <block wx:else>
+      <view class="cat-fallback">🐱</view>
+    </block>
+    <view class="status-dot status-{{cat.status}}"></view>
+  </view>
+  <view class="cat-name">{{cat.name}}</view>
+</view>
