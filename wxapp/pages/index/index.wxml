@@ -1,0 +1,12 @@
+<view class="page-shell paper-bg">
+  <block wx:if="{{loading}}">
+    <view class="loading-screen">
+      <view class="spinner"></view>
+      <view class="cat-face">🐱</view>
+      <view class="loading-text">Tracking paws...</view>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="app-screen"></view>
+  </block>
+</view>

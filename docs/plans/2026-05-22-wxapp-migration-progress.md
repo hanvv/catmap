@@ -18,3 +18,14 @@
 - 当前推荐方案是原生微信小程序，不使用 Taro / uni-app。
 - 第一版不接真实地图、定位、后端、搜索筛选或拍照，只保留视觉与入口。
 - 每完成一个阶段应更新本文件，便于会话中断后恢复。
+
+## 2026-05-22 任务 1 完成：小程序工程骨架
+
+已完成：
+- 已在 `wxapp/` 下创建微信小程序基础结构，包括全局入口、项目配置、sitemap 和首页页面文件。
+- 已添加 `wxapp/tests/structure.test.mjs`，覆盖入口文件存在性与 `app.json` 页面 / 自定义导航配置。
+- 已在 `package.json` 新增 `npm run test:wxapp`。
+- 已运行 `npm run test:wxapp`，结果通过（2 tests, 0 failures）。
+
+下一步：
+- 迁移 mock 数据和页面状态。
