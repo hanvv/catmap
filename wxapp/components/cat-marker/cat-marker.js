@@ -7,9 +7,21 @@ Component({
     imageError: false,
   },
 
+  observers: {
+    cat() {
+      this.setData({ imageError: false });
+    },
+  },
+
   methods: {
     handleTap() {
-      this.triggerEvent('selectcat', { id: this.properties.cat.id });
+      const { cat } = this.properties;
+
+      if (!cat?.id) {
+        return;
+      }
+
+      this.triggerEvent('selectcat', { id: cat.id });
     },
 
     handleImageError() {

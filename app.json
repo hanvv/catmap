@@ -1,0 +1,9 @@
+{
+  "pages": ["wxapp/pages/index/index"],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#FDFBF7",
+    "backgroundTextStyle": "dark"
+  },
+  "sitemapLocation": "wxapp/sitemap.json"
+}

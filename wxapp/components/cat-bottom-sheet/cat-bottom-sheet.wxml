@@ -1,0 +1,42 @@
+<view wx:if="{{selectedCat}}" class="sheet-root">
+  <view class="sheet-backdrop" bindtap="close"></view>
+  <view class="sheet-card">
+    <view class="sheet-handle"></view>
+
+    <view class="sheet-hero">
+      <image
+        wx:if="{{selectedCat.coverImage && !imageError}}"
+        class="hero-image"
+        src="{{selectedCat.coverImage}}"
+        mode="aspectFill"
+        binderror="handleImageError"
+      />
+      <view wx:else class="hero-fallback">🐱</view>
+    </view>
+
+    <view class="sheet-body">
+      <view class="title-row">
+        <view class="cat-title">
+          {{selectedCat.name}}
+          <text class="gender-pill">♀</text>
+        </view>
+        <button class="close-button" bindtap="close">×</button>
+      </view>
+
+      <view class="badges-row">
+        <badge wx:for="{{selectedCat.badges}}" wx:key="*this" text="{{item}}" />
+      </view>
+
+      <view class="meta-list">
+        <view>♥ Friendliness: <text class="stars">{{selectedCat.friendlinessText}}</text></view>
+        <view>📍 {{selectedCat.distance}}m away</view>
+        <view>⏱ {{selectedCat.lastSeen}}</view>
+      </view>
+    </view>
+
+    <view class="action-row">
+      <button class="primary-action">➤ Take me there</button>
+      <button class="like-action {{isLiked ? 'liked' : ''}}" bindtap="toggleLike">♥</button>
+    </view>
+  </view>
+</view>

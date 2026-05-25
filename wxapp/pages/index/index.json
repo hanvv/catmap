@@ -2,6 +2,9 @@
   "usingComponents": {
     "artistic-map": "../../components/artistic-map/artistic-map",
     "cat-marker": "../../components/cat-marker/cat-marker",
-    "bottom-nav": "../../components/bottom-nav/bottom-nav"
+    "bottom-nav": "../../components/bottom-nav/bottom-nav",
+    "cat-bottom-sheet": "../../components/cat-bottom-sheet/cat-bottom-sheet",
+    "journal-panel": "../../components/journal-panel/journal-panel",
+    "discovery-modal": "../../components/discovery-modal/discovery-modal"
   }
 }

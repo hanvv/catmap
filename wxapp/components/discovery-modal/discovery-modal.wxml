@@ -1,0 +1,17 @@
+<view wx:if="{{show}}" class="discovery-root">
+  <view class="discovery-backdrop" bindtap="close"></view>
+  <view class="discovery-card">
+    <view class="discovery-title">What did you find?</view>
+    <view class="discovery-actions">
+      <button class="discovery-option orange">
+        <view class="option-icon">⌕</view>
+        <text>New Cat</text>
+      </button>
+      <button class="discovery-option green">
+        <view class="option-icon">📷</view>
+        <text>Status Update</text>
+      </button>
+    </view>
+    <button class="discovery-close" bindtap="close">×</button>
+  </view>
+</view>

@@ -19,12 +19,20 @@ Page({
 
   handleChangeView(event) {
     const { view } = event.detail;
-    this.setData({ view });
+    this.setData({ view, selectedCat: null });
   },
 
   handleSelectCat(event) {
     const { id } = event.detail;
-    this.setData({ selectedCat: id });
+    const cat = this.data.cats.find((item) => item.id === id) || null;
+    const selectedCat = cat
+      ? {
+          ...cat,
+          friendlinessText: '★'.repeat(cat.friendliness) + '☆'.repeat(5 - cat.friendliness),
+        }
+      : null;
+
+    this.setData({ selectedCat, isLiked: false });
   },
 
   handleCloseSheet() {

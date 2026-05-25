@@ -27,19 +27,24 @@
         </view>
       </view>
 
-      <view wx:if="{{view === 'journal'}}" class="journal-placeholder">
-        <view class="placeholder-card">Journal view placeholder</view>
+      <view wx:if="{{view === 'journal'}}" class="journal-view">
+        <journal-panel stats="{{stats}}" />
       </view>
 
-      <view wx:if="{{showDiscovery}}" class="discovery-placeholder">
-        <view class="placeholder-card">Discovery placeholder</view>
-      </view>
+      <discovery-modal show="{{showDiscovery}}" bind:close="handleCloseDiscovery" />
     </view>
 
     <bottom-nav
       current-view="{{view}}"
       bind:changeview="handleChangeView"
       bind:opendiscovery="handleOpenDiscovery"
+    />
+
+    <cat-bottom-sheet
+      selected-cat="{{selectedCat}}"
+      is-liked="{{isLiked}}"
+      bind:close="handleCloseSheet"
+      bind:togglelike="handleToggleLike"
     />
   </block>
 </view>

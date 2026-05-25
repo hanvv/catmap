@@ -73,3 +73,62 @@
 验证状态：
 - 任务 3 实现子代理报告 `npm run test:wxapp` 通过（5 tests, 0 failures）。
 - 暂停前尚未由主会话完成任务 3 的两阶段审查。
+
+## 2026-05-25 任务 3 审查修复完成
+
+已完成：
+- 已修复首页切换视图时清空 `selectedCat` 的状态同步问题。
+- 已修复 marker 点击后从 `cats` 中查找完整猫对象并重置 `isLiked`。
+- 已为 `cat-marker` 增加空值保护，避免无效数据触发事件。
+- 已补充结构测试，锁定 `bind:selectcat`、`bind:changeview` 和任务 3 的页面状态契约。
+
+下一步：
+- 进入任务 4：迁移猫咪详情 bottom sheet 和 badge。
+
+## 2026-05-25 任务 4 进行中：猫咪详情 bottom sheet
+
+已完成：
+- 已新增 `badge` 和 `cat-bottom-sheet` 组件文件。
+- 已在首页注册并渲染详情弹层，接入关闭与点赞事件。
+- 已补充任务 4 的结构测试，覆盖组件存在性、注册关系和关键模板契约。
+- 已修复 `cat-marker` 的图片错误状态复用问题。
+
+验证：
+- 当前环境缺少可用的 `node` / `npm`，无法在此会话直接运行 `npm run test:wxapp`。
+
+下一步：
+- 在可用的 Node 环境中运行 `npm run test:wxapp`，再继续收尾任务 4。
+
+## 2026-05-25 任务 5 完成：Journal 页面
+
+已完成：
+- 已创建 `journal-panel` 组件并接入首页 journal 视图。
+- 已更新首页组件注册与模板，切换到 Journal 时展示手账面板。
+- 已更新结构测试，覆盖 journal panel 的注册与渲染契约。
+- 已运行 `node --test wxapp/tests/*.test.mjs` 通过（11 tests, 0 failures），并运行 `node node_modules/vite/bin/vite.js build` 通过。
+
+下一步：
+- 继续任务 6：Discovery 弹层。
+
+## 2026-05-25 任务 6 完成：Discovery 弹层
+
+已完成：
+- 已创建 `discovery-modal` 组件并接入首页探索动作。
+- 已更新首页组件注册与模板，点击中间爪印按钮后展示 Discovery 弹层。
+- 已更新结构测试，覆盖 discovery modal 的注册与关闭契约。
+- 已运行 `node --test wxapp/tests/*.test.mjs` 通过（12 tests, 0 failures），并运行 `node node_modules/vite/bin/vite.js build` 通过。
+
+下一步：
+- 进入任务 7：样式收敛和验证说明。
+
+## 2026-05-25 任务 7 完成：样式收敛和验证说明
+
+已完成：
+- 已创建 `wxapp/README.md`，说明微信开发者工具导入方式和手动验证清单。
+- 已收敛 `wxapp/pages/index/index.wxss` 的核心视觉 token，确保保留 `#FDFBF7`、`#5D4037`、`#FF9F43`。
+- 已更新结构测试，覆盖 README 与核心视觉 token。
+- 已运行 `node --test wxapp/tests/*.test.mjs` 通过（14 tests, 0 failures），并运行 `node node_modules/vite/bin/vite.js build` 通过。
+- 已完成最终代码审查，未发现阻断性问题。
+
+下一步：
+- 无，等待收尾或进一步指示。

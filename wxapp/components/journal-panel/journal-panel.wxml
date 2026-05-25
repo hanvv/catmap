@@ -1,0 +1,41 @@
+<scroll-view class="journal-panel" scroll-y>
+  <view class="journal-card">
+    <view class="journal-header">
+      <view class="avatar">🐱</view>
+      <view class="identity">
+        <view class="name">Meow Walker</view>
+        <view class="level">Lv.5 {{stats.level}}</view>
+      </view>
+    </view>
+
+    <view class="stats-row">
+      <view class="stat-box">
+        <text class="stat-value">{{stats.stamps}}</text>
+        <text class="stat-label">Stamps</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-value">{{stats.photos}}</text>
+        <text class="stat-label">Photos</text>
+      </view>
+      <view class="stat-box">
+        <text class="stat-value">14</text>
+        <text class="stat-label">Days</text>
+      </view>
+    </view>
+
+    <view class="section-title">🏅 My Badges</view>
+    <view class="badge-grid">
+      <view wx:for="{{stats.badges}}" wx:key="*this" class="badge-card">
+        <view class="badge-icon">{{index === 0 ? '👮' : '🥫'}}</view>
+        <text class="badge-text">{{item}}</text>
+      </view>
+    </view>
+
+    <view class="section-title">🏆 Stamp Collection</view>
+    <view class="stamp-grid">
+      <view wx:for="{{stamps}}" wx:key="*this" class="stamp-card {{item <= 3 ? 'unlocked' : 'locked'}}">
+        <text>🐾</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

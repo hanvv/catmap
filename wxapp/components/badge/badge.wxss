@@ -1,0 +1,13 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 10rpx 18rpx;
+  border-radius: 999rpx;
+  background: #FFF0D9;
+  color: #7A4E2B;
+  font-size: 24rpx;
+  font-weight: 600;
+  line-height: 1.2;
+}

@@ -1,0 +1,104 @@
+.discovery-root {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx;
+  box-sizing: border-box;
+}
+
+.discovery-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(93, 64, 55, 0.58);
+}
+
+.discovery-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 620rpx;
+  padding: 36rpx 32rpx 32rpx;
+  border-radius: 36rpx;
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFF6EA 100%);
+  box-shadow: 0 28rpx 64rpx rgba(50, 30, 18, 0.22);
+  animation: popIn 0.2s ease-out;
+}
+
+.discovery-title {
+  color: #5D4037;
+  font-size: 34rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.discovery-actions {
+  margin-top: 28rpx;
+  display: flex;
+  gap: 18rpx;
+}
+
+.discovery-option {
+  flex: 1;
+  min-height: 220rpx;
+  padding: 24rpx 18rpx;
+  border-radius: 28rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.discovery-option.orange {
+  background: linear-gradient(180deg, #FFB25A 0%, #FF9F43 100%);
+}
+
+.discovery-option.green {
+  background: linear-gradient(180deg, #66D9A4 0%, #2ED573 100%);
+}
+
+.option-icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42rpx;
+}
+
+.discovery-close {
+  width: 72rpx;
+  height: 72rpx;
+  margin: 26rpx auto 0;
+  border-radius: 50%;
+  background: rgba(93, 64, 55, 0.08);
+  color: #5D4037;
+  font-size: 42rpx;
+  line-height: 72rpx;
+}
+
+.discovery-close::after,
+.discovery-option::after {
+  border: 0;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.96);
+    opacity: 0.85;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

@@ -1,0 +1,146 @@
+.journal-panel {
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.journal-card {
+  min-height: 100%;
+  padding: 48rpx 32rpx 64rpx;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFF6EA 100%);
+}
+
+.journal-header {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-bottom: 36rpx;
+}
+
+.avatar {
+  width: 104rpx;
+  height: 104rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #FFE3C0;
+  font-size: 48rpx;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.name {
+  color: #5D4037;
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.level {
+  color: #A86A2D;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.stats-row {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.stat-box {
+  flex: 1;
+  padding: 24rpx 18rpx;
+  border-radius: 28rpx;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 14rpx 32rpx rgba(93, 64, 55, 0.08);
+}
+
+.stat-value,
+.stat-label {
+  display: block;
+  text-align: center;
+}
+
+.stat-value {
+  color: #FF9F43;
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.stat-label {
+  margin-top: 8rpx;
+  color: #6D4C41;
+  font-size: 22rpx;
+}
+
+.section-title {
+  margin: 0 0 20rpx;
+  color: #5D4037;
+  font-size: 30rpx;
+  font-weight: 700;
+}
+
+.badge-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  margin-bottom: 40rpx;
+}
+
+.badge-card {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+  padding: 18rpx 20rpx;
+  border-radius: 24rpx;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12rpx 26rpx rgba(93, 64, 55, 0.08);
+}
+
+.badge-icon {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #FFF0D9;
+  font-size: 30rpx;
+}
+
+.badge-text {
+  color: #6D4C41;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.stamp-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.stamp-card {
+  width: 104rpx;
+  height: 104rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 28rpx;
+  font-size: 36rpx;
+}
+
+.stamp-card.unlocked {
+  background: #FFF0D9;
+  color: #FF9F43;
+}
+
+.stamp-card.locked {
+  background: rgba(255, 255, 255, 0.8);
+  color: #D7C7BA;
+}
