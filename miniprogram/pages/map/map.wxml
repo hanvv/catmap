@@ -1,0 +1,5 @@
+<view class="page">
+  <view class="topbar"><view class="brand"><text class="logo">CAT</text><text class="brand-name">MAP</text></view><button class="location-button" bindtap="handleLocate">⌖ 定位</button></view>
+  <view class="search-row"><input class="search" value="{{query}}" placeholder="搜索猫咪、标签" confirm-type="search" bindinput="handleQueryInput"/><button class="filter-button {{filter !== 'all' ? 'selected' : ''}}" bindtap="handleFilter">{{filterLabel}}</button></view>
+  <view class="map-area"><cat-map cats="{{visibleCats}}" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{scale}}" show-location="{{hasLocation}}" bind:markertap="handleMarkerTap" bind:regionchange="handleRegionChange" bind:maperror="handleMapError" bind:maptap="handleMapTap"/><view class="status-card"><text class="status-title">{{statusTitle}}</text><text class="status-message">{{statusMessage}}</text><button wx:if="{{canRetry}}" class="retry" bindtap="handleRetry">{{retryLabel}}</button></view><button class="demo-button" bindtap="handleDemoRegion">演示区域</button><cat-sheet cat="{{selectedCat}}" bind:close="handleSheetClose"/></view>
+</view>

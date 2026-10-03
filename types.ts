@@ -22,8 +22,10 @@ export interface UserStats {
 
 export type ViewState = 'map' | 'journal' | 'profile' | 'discovery';
 
+import type { ReactNode } from 'react';
+
 export interface TabItem {
   id: ViewState;
-  icon: React.ReactNode;
+  icon: ReactNode;
   label: string;
 }

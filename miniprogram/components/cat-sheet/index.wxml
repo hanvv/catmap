@@ -1,0 +1,5 @@
+<view wx:if="{{cat}}" class="sheet">
+  <view class="sheet-header"><view><text class="eyebrow">NEARBY CAT</text><text class="name">{{cat.name}}</text></view><button class="close" aria-label="关闭详情" bindtap="handleClose">×</button></view>
+  <view class="cat-row"><image class="avatar" src="{{cat.avatar}}" mode="aspectFill"/><view class="summary"><view class="badges"><text wx:for="{{cat.badges}}" wx:key="*this" class="badge">{{item}}</text></view><text class="meta">亲人程度 {{cat.friendliness}}/5 · {{cat.distance}}m</text><text class="description">{{cat.description}}</text></view></view>
+  <view class="sheet-footer"><text class="last-seen">最后出现：{{cat.lastSeen}}</text><button class="action" bindtap="handleClose">继续探索</button></view>
+</view>

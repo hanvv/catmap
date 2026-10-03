@@ -1,0 +1,2 @@
+{"file": ".trellis/spec/frontend/quality.md", "reason": "Frontend quality and interaction checks relevant to the reference UI"}
+{"file": ".trellis/spec/shared/code-quality.md", "reason": "Shared type safety and error handling rules"}

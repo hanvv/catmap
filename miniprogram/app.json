@@ -1,0 +1,18 @@
+{
+  "pages": ["pages/map/map"],
+  "window": {
+    "navigationBarTitleText": "CatMap",
+    "navigationBarBackgroundColor": "#FDFBF7",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FDFBF7",
+    "backgroundTextStyle": "light"
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于显示附近的猫咪和规划探索位置"
+    }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
