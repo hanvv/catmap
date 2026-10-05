@@ -1,0 +1,27 @@
+<view class="scrapbook" bindtap="handleMapTap">
+  <view class="artwork">
+    <view class="water"></view>
+    <view class="park park-small"></view>
+    <view class="park park-large"></view>
+    <view class="road road-north"></view>
+    <view class="road road-south"></view>
+    <view class="road road-west"></view>
+    <view class="road road-east"></view>
+    <view class="building pharmacy"><text>小药房</text></view>
+    <view class="building cafe"><text>咖啡角</text></view>
+    <view class="building bookstore"><text>旧书屋</text></view>
+    <text class="water-label">想象中的海湾</text>
+    <text class="park-label">午睡草地</text>
+  </view>
+  <view class="sticker-field">
+    <button wx:for="{{markers}}" wx:key="id" class="sticker {{item.cat.status}}" style="left: {{item.position.left}}; top: {{item.position.top}}; transform: translate(-50%, -50%) rotate({{item.position.rotation}});" data-cat-id="{{item.cat.id}}" aria-label="查看 {{item.cat.name}} 详情" catchtap="handleMarkerTap">
+      <view class="sticker-photo"><image src="{{item.cat.avatar}}" mode="aspectFill" /><view class="status-dot"></view></view>
+      <text class="sticker-name">{{item.cat.name}}</text>
+    </button>
+  </view>
+  <view class="map-note">
+    <text wx:if="{{isEmpty}}" class="feedback">没有符合搜索或筛选的猫咪</text>
+    <text wx:if="{{missingCount}}" class="feedback">{{missingCount}} 只猫咪尚无示意图位置 · 可切换真实地图查看</text>
+    <text class="disclaimer">演示示意图 · 非真实导航地图</text>
+  </view>
+</view>

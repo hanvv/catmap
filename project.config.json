@@ -1,11 +1,28 @@
 {
   "description": "CatMap native WeChat Mini Program",
-  "packOptions": { "ignore": [{ "type": "folder", "value": "node_modules" }] },
-  "setting": { "urlCheck": true, "es6": true, "postcss": true, "minified": true, "enhance": true, "useCompilerPlugins": ["typescript"] },
+  "packOptions": {
+    "ignore": [
+      {
+        "type": "folder",
+        "value": "node_modules"
+      }
+    ]
+  },
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "enhance": true,
+    "useCompilerPlugins": [
+      "typescript"
+    ]
+  },
   "compileType": "miniprogram",
   "libVersion": "3.7.3",
-  "appid": "touristappid",
+  "appid": "wxbc9219b23c0599fa",
   "projectname": "catmap-miniprogram",
   "miniprogramRoot": "miniprogram",
-  "condition": {}
+  "condition": {},
+  "simulatorPluginLibVersion": {}
 }

@@ -26,5 +26,6 @@ declare const wx: {
   getLocation(options: WechatMiniprogram.LocationOptions): void;
   openSetting(options: WechatMiniprogram.OpenSettingOptions): void;
   showModal(options: WechatMiniprogram.ShowModalOptions): void;
+  showToast(options: { title: string; icon?: 'none' | 'success' | 'loading'; duration?: number }): void;
   createMapContext(id: string, instance?: WechatMiniprogram.MapOwner): WechatMiniprogram.MapContext;
 };

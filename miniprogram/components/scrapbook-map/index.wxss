@@ -1,0 +1,32 @@
+:host { display: block; width: 100%; height: 100%; min-height: 1px; }
+.scrapbook { position: absolute; inset: 0; overflow: hidden; background: #f2efe4; color: #5d4037; }
+.artwork { position: absolute; inset: 0; overflow: hidden; }
+.water { position: absolute; top: -10%; right: -22%; width: 70%; height: 110%; transform: skewX(-12deg); border-radius: 120rpx 0 0 120rpx; background: #dceaf0; opacity: .9; }
+.park { position: absolute; border-radius: 50%; background: #dcead4; opacity: .92; }
+.park-small { top: 24%; left: 7%; width: 190rpx; height: 160rpx; }
+.park-large { right: 19%; bottom: 28%; width: 270rpx; height: 220rpx; }
+.road { position: absolute; height: 24rpx; border-radius: 24rpx; background: #c7ae95; opacity: .72; }
+.road::after { position: absolute; inset: 7rpx 0; border-radius: inherit; background: #f6eddf; content: ''; }
+.road-north { top: 25%; left: -8%; width: 72%; transform: rotate(-8deg); }
+.road-south { bottom: 33%; left: -8%; width: 76%; transform: rotate(7deg); }
+.road-west { top: 8%; left: 33%; width: 25%; height: 22rpx; transform: rotate(83deg); }
+.road-east { top: 28%; right: 14%; width: 28%; transform: rotate(76deg); }
+.building { position: absolute; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 3rpx solid #5d40371c; border-radius: 18rpx; color: #76645d; font-size: 18rpx; font-weight: 700; box-shadow: 4rpx 6rpx 0 #5d403714; }
+.pharmacy { top: 29%; left: 12%; width: 130rpx; height: 92rpx; transform: rotate(5deg); background: #ffe0b2; }
+.cafe { top: 45%; right: 14%; width: 160rpx; height: 112rpx; transform: rotate(-4deg); background: #ffccbc; }
+.bookstore { right: 5%; bottom: 26%; width: 144rpx; height: 100rpx; transform: rotate(6deg); background: #e1bee7; }
+.water-label, .park-label { position: absolute; color: #829aa2; font-size: 20rpx; font-weight: 700; opacity: .8; }
+.water-label { top: 70%; right: 11%; transform: rotate(-8deg); }
+.park-label { top: 23%; left: 8%; color: #7f9875; transform: rotate(-5deg); }
+.sticker-field { position: absolute; inset: 20% 0 27%; z-index: 1; }
+.sticker { position: absolute; display: flex; flex-direction: column; align-items: center; width: 142rpx; padding: 8rpx; box-sizing: border-box; border: 0; border-radius: 16rpx; background: #fffdf9; box-shadow: 0 7rpx 12rpx #5d403726; }
+.sticker::after { position: absolute; inset: -7rpx; z-index: -1; border: 3rpx solid #fff; border-radius: 20rpx; content: ''; }
+.sticker-photo { position: relative; width: 112rpx; height: 112rpx; overflow: hidden; border-radius: 12rpx; background: #f0e5d7; }
+.sticker-photo image { display: block; width: 100%; height: 100%; }
+.status-dot { position: absolute; right: 6rpx; bottom: 6rpx; width: 18rpx; height: 18rpx; border: 3rpx solid #fffdf9; border-radius: 50%; background: #ff9f43; }
+.sleeping .status-dot { background: #7c8bd1; }
+.hidden .status-dot { background: #9ca3af; }
+.sticker-name { max-width: 100%; margin-top: 7rpx; overflow: hidden; color: #5d4037; font-size: 20rpx; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.map-note { position: absolute; right: 30rpx; bottom: calc(330rpx + env(safe-area-inset-bottom)); left: 30rpx; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8rpx; pointer-events: none; }
+.feedback { padding: 10rpx 16rpx; border-radius: 18rpx; background: #fff0dc; color: #8c624b; font-size: 20rpx; text-align: center; }
+.disclaimer { padding: 9rpx 17rpx; border: 2rpx dashed #c7ae95; border-radius: 24rpx; background: #fffdf9dd; color: #76645d; font-size: 21rpx; font-weight: 700; }

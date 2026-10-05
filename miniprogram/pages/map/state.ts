@@ -16,6 +16,17 @@ export function resolveSelectedCat(cats: Cat[], id: string | null): Cat | null {
   return cats.find((cat) => cat.id === id) ?? null;
 }
 
+export type MapView = 'map' | 'journal';
+export type NavigationState = { view: MapView; selectedCat: null; isDiscoveryVisible: false };
+
+export function navigateView(view: MapView): NavigationState {
+  return { view, selectedCat: null, isDiscoveryVisible: false };
+}
+
+export function discoveryVisibility(isVisible: boolean): { isDiscoveryVisible: boolean; selectedCat: null } {
+  return { isDiscoveryVisible: isVisible, selectedCat: null };
+}
+
 export interface LocationRequestState { status: 'pending' | 'granted' | 'denied' | 'unavailable'; message: string; }
 
 export const LOCATION_MESSAGES: Record<LocationRequestState['status'], string> = {

@@ -1,1 +1,1 @@
-{"usingComponents":{"cat-map":"../../components/cat-map/index","cat-sheet":"../../components/cat-sheet/index"}}
+{"usingComponents":{"cat-map":"../../components/cat-map/index","cat-sheet":"../../components/cat-sheet/index","scrapbook-map":"../../components/scrapbook-map/index"},"navigationBarTitleText":"CatMap"}

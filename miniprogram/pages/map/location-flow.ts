@@ -15,10 +15,12 @@ export class LocationRequestGate {
   }
 
   finish(request: LocationRequest): boolean {
-    if (request.id !== this.activeId) return false;
+    if (!this.isCurrent(request.id)) return false;
     this.activeId = null;
     return true;
   }
 
+  cancel(): void { this.activeId = null; }
+  isCurrent(id: number): boolean { return id === this.activeId; }
   get isPending(): boolean { return this.activeId !== null; }
 }

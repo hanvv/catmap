@@ -1,5 +1,22 @@
-<view wx:if="{{cat}}" class="sheet">
-  <view class="sheet-header"><view><text class="eyebrow">NEARBY CAT</text><text class="name">{{cat.name}}</text></view><button class="close" aria-label="关闭详情" bindtap="handleClose">×</button></view>
-  <view class="cat-row"><image class="avatar" src="{{cat.avatar}}" mode="aspectFill"/><view class="summary"><view class="badges"><text wx:for="{{cat.badges}}" wx:key="*this" class="badge">{{item}}</text></view><text class="meta">亲人程度 {{cat.friendliness}}/5 · {{cat.distance}}m</text><text class="description">{{cat.description}}</text></view></view>
-  <view class="sheet-footer"><text class="last-seen">最后出现：{{cat.lastSeen}}</text><button class="action" bindtap="handleClose">继续探索</button></view>
+<view wx:if="{{cat}}" class="sheet-wrap">
+  <view class="sheet-backdrop" bindtap="handleClose"></view>
+  <view class="sheet" catchtap="noop">
+    <view class="handle"></view>
+    <view class="cat-row">
+      <image class="avatar" src="{{cat.avatar}}" mode="aspectFill" />
+      <view class="summary">
+        <view class="name-row">
+          <text class="name">{{cat.name}}</text><text class="gender">♀</text>
+          <button size="mini" class="sheet-button close" aria-label="Close details" bindtap="handleClose"><image src="/assets/icons/close.png" /></button>
+        </view>
+        <view class="badges"><text wx:for="{{cat.badges}}" wx:key="*this" class="badge">{{item}}</text></view>
+        <view class="meta"><image src="/assets/icons/heart-red.png" /><text>Friendliness:</text><view class="stars"><image wx:for="{{stars}}" wx:key="index" src="/assets/icons/star.png" class="{{item ? '' : 'inactive'}}" /></view></view>
+        <view class="meta"><image src="/assets/icons/pin.png" /><text>{{cat.distance}}m away</text></view>
+      </view>
+    </view>
+    <view class="sheet-footer">
+      <button size="mini" class="sheet-button action" bindtap="handleNavigate"><image src="/assets/icons/navigation.png" /><text>Take me there</text></button>
+      <button size="mini" class="sheet-button like {{isLiked ? 'liked' : ''}}" aria-label="{{isLiked ? 'Unlike cat' : 'Like cat'}}" bindtap="handleLike"><image src="{{isLiked ? '/assets/icons/heart-red.png' : '/assets/icons/heart.png'}}" /></button>
+    </view>
+  </view>
 </view>

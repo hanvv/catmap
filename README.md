@@ -32,3 +32,40 @@
     *   **模糊处理：** 对于非店铺的社区流浪猫，位置坐标应随机偏移 50-100 米，防止虐猫者精确定位。
     *   **审核机制：** 所有上传的照片和新建地点必须经过 AI 鉴黄 + 人工/社区审核。
 *   **性能：** 地图加载需流畅，图片需进行压缩处理以节省流量。
+
+---
+
+## Native Mini Program Map Palette
+
+The mini program uses native WeChat map tiles, not the illustrated Web roads. Paper/sticker treatment is limited to existing controls, local markers, and the detail sheet; no map-wide tint, filter, or texture is applied.
+
+### Publish and enable a personalized style
+
+1. Use the WeChat public platform's personalized map configuration for the target mini program account. Enable the required capability, create a style, and **publish it** before using its credentials. Local WXSS cannot recolor native geographic features.
+2. In the style editor, start with these restrained colors. Preserve road geometry and essential labels; reduce secondary POI noise rather than hiding navigation information.
+
+   | Feature | Suggested color |
+   | --- | --- |
+   | Land / paper base | `#FDFBF7` |
+   | Water | `#DCEAF0` |
+   | Parks | `#E2EAD8` |
+   | Buildings | `#EFE7DC` |
+   | Minor roads | `#E2D3BF` |
+   | Major roads | `#C7AE95` |
+   | Labels / cocoa | `#76645D` |
+
+3. In `miniprogram/config/map.ts`, set `MAP_STYLE.enabled` to `true`, fill the actual published `subkey`, and set `layerStyle` to the platform-provided numeric style value. Do not use example credentials. The key is trimmed and must be nonempty; the style value must be a positive safe integer. Keep `enabled: false` until this platform configuration is ready.
+4. Invalid enabled configuration uses native defaults and reports an actionable error on component attachment. If an active style encounters a native map/ability error, the component clears the key and resets the style once, retains the platform error details, and explains the default-map fallback. Later errors are still reported without retry loops. Disable `MAP_STYLE.enabled` to roll back.
+
+### Validation
+
+```bash
+npx tsc --noEmit
+npx tsc -p miniprogram/tsconfig.json --noEmit
+node --experimental-strip-types miniprogram/pages/map/state.test.ts
+node miniprogram/components/cat-map/style.test.mjs
+npm run build
+git diff --check
+```
+
+The new harness executes the actual component callbacks with a mocked WeChat registration boundary; it is not a map rendering test. Compile in WeChat Developer Tools, then verify real tiles, panning/zooming, marker taps and sheet dismissal, location denial/recovery, search/filter, error readability, and safe-area spacing on a device. **Published platform configuration and a compatible real client/device are required to verify personalized palette appearance**; static checks or an IDE connection alone do not prove it.

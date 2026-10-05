@@ -1,0 +1,4 @@
+{"file": ".trellis/spec/shared/index.md", "reason": "Shared project rules and validation gates"}
+{"file": ".trellis/spec/shared/typescript.md", "reason": "TypeScript conventions for mini-program code"}
+{"file": ".trellis/spec/frontend/wechat-miniprogram.md", "reason": "Native map contracts and runtime validation"}
+{"file": ".trellis/tasks/10-05-align-catmap-prototype/research/prototype-gap.md", "reason": "Repository comparison and blank-rendering hypotheses"}

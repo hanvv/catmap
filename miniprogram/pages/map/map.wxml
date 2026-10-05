@@ -1,5 +1,92 @@
 <view class="page">
-  <view class="topbar"><view class="brand"><text class="logo">CAT</text><text class="brand-name">MAP</text></view><button class="location-button" bindtap="handleLocate">⌖ 定位</button></view>
-  <view class="search-row"><input class="search" value="{{query}}" placeholder="搜索猫咪、标签" confirm-type="search" bindinput="handleQueryInput"/><button class="filter-button {{filter !== 'all' ? 'selected' : ''}}" bindtap="handleFilter">{{filterLabel}}</button></view>
-  <view class="map-area"><cat-map cats="{{visibleCats}}" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{scale}}" show-location="{{hasLocation}}" bind:markertap="handleMarkerTap" bind:regionchange="handleRegionChange" bind:maperror="handleMapError" bind:maptap="handleMapTap"/><view class="status-card"><text class="status-title">{{statusTitle}}</text><text class="status-message">{{statusMessage}}</text><button wx:if="{{canRetry}}" class="retry" bindtap="handleRetry">{{retryLabel}}</button></view><button class="demo-button" bindtap="handleDemoRegion">演示区域</button><cat-sheet cat="{{selectedCat}}" bind:close="handleSheetClose"/></view>
+  <view wx:if="{{view === 'map'}}" class="map-area">
+    <scrapbook-map wx:if="{{mapMode === 'scrapbook'}}" cats="{{visibleCats}}" data-source="scrapbook" bind:markertap="handleMarkerTap" bind:maptap="handleMapTap" />
+    <cat-map wx:else cats="{{visibleCats}}" latitude="{{latitude}}" longitude="{{longitude}}" scale="{{scale}}" show-location="{{hasLocation}}" data-source="native" bind:markertap="handleMarkerTap" bind:regionchange="handleRegionChange" bind:maperror="handleMapError" bind:maptap="handleMapTap" />
+    <view class="search-row">
+      <button size="mini" class="avatar-button" aria-label="Open Journal" bindtap="handleJournal">
+        <image src="/assets/profile.jpg" mode="aspectFill" />
+      </button>
+      <view class="search-control">
+        <image class="search-icon" src="/assets/icons/search.png" />
+        <input class="search" value="{{query}}" placeholder="Search: Orange Boss..." placeholder-class="search-placeholder" confirm-type="search" bindinput="handleQueryInput" />
+      </view>
+      <button size="mini" class="filter-button {{filter !== 'all' ? 'selected' : ''}}" aria-label="{{filterLabel}}" bindtap="handleFilter">
+        <image src="/assets/icons/filter.png" />
+        <text wx:if="{{filter !== 'all'}}" class="filter-label">{{filterLabel}}</text>
+      </button>
+    </view>
+    <view class="mode-switch">
+      <button size="mini" class="mode-button {{mapMode === 'scrapbook' ? 'mode-active' : ''}}" aria-label="手账示意图" bindtap="handleScrapbookMode">手账</button>
+      <button size="mini" class="mode-button {{mapMode === 'native' ? 'mode-active' : ''}}" aria-label="真实地图" bindtap="handleNativeMode">真实地图</button>
+    </view>
+    <view wx:if="{{mapMode === 'native' && mapError}}" class="map-error">{{mapError}}</view>
+    <view wx:if="{{mapMode === 'native'}}" class="map-utilities">
+      <button size="mini" class="demo-button" bindtap="handleDemoRegion">Demo area</button>
+      <button size="mini" class="locate-button" aria-label="{{canRetry ? retryLabel : statusTitle}}" bindtap="handleRetry">
+        <image src="/assets/icons/pin.png" />
+      </button>
+    </view>
+    <view wx:if="{{mapMode === 'native' && (status === 'denied' || (status === 'unavailable' && statusTitle !== '演示区域'))}}" class="status-card">
+      <text class="status-message">{{statusMessage}}</text>
+      <button size="mini" class="retry" bindtap="handleRetry">{{retryLabel}}</button>
+    </view>
+    <cat-sheet cat="{{selectedCat}}" bind:close="handleSheetClose" bind:navigate="handleNavigate" bind:likechange="handleLikeChange" />
+  </view>
+
+  <scroll-view wx:if="{{view === 'journal'}}" class="journal" scroll-y="true">
+    <view class="journal-header">
+      <image class="header-stamp" src="/assets/icons/stamp.png" />
+      <view class="profile-row">
+        <image class="profile-avatar" src="/assets/profile.jpg" mode="aspectFill" />
+        <view class="profile-info">
+          <text class="profile-name">Meow Walker</text>
+          <text class="level">Lv.5 Cat Whisperer</text>
+        </view>
+      </view>
+      <view class="stats">
+        <view><text class="stat-value">12</text><text class="stat-label">STAMPS</text></view>
+        <view><text class="stat-value">45</text><text class="stat-label">PHOTOS</text></view>
+        <view><text class="stat-value">14</text><text class="stat-label">DAYS</text></view>
+      </view>
+    </view>
+    <view class="journal-content">
+      <view class="section-title"><image src="/assets/icons/medal.png" /><text>My Badges</text></view>
+      <view class="badges">
+        <view class="journal-badge"><view class="badge-icon"><image src="/assets/icons/patroller.png" /></view><text>Tsim Sha Tsui Patroller</text></view>
+        <view class="journal-badge"><view class="badge-icon"><image src="/assets/icons/canned-food.png" /></view><text>Canned Food Tycoon</text></view>
+      </view>
+      <view class="section-title"><image src="/assets/icons/award.png" /><text>Stamp Collection</text></view>
+      <view class="stamps">
+        <view wx:for="{{journalCats}}" wx:key="id" class="stamp filled">
+          <image src="{{item.avatar}}" mode="aspectFill" /><view class="stamp-border"></view>
+        </view>
+        <view wx:for="{{emptyStamps}}" wx:key="*this" class="stamp empty">
+          <image src="/assets/icons/paw-muted.png" /><view class="stamp-border"></view>
+        </view>
+      </view>
+      <text class="demo-note">Demo collection · preview data is not persisted</text>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-nav">
+    <button class="nav-item {{view === 'map' ? 'active' : ''}}" aria-label="Explore" bindtap="handleExplore">
+      <image src="{{view === 'map' ? '/assets/icons/compass-active.png' : '/assets/icons/compass.png'}}" /><text>Explore</text>
+    </button>
+    <button class="discover-button" aria-label="Open Discovery" bindtap="handleDiscoveryOpen"><image src="/assets/icons/paw.png" /></button>
+    <button class="nav-item {{view === 'journal' ? 'active' : ''}}" aria-label="Journal" bindtap="handleJournal">
+      <image src="{{view === 'journal' ? '/assets/icons/book-active.png' : '/assets/icons/book.png'}}" /><text>Journal</text>
+    </button>
+  </view>
+
+  <view wx:if="{{isDiscoveryVisible}}" class="discovery">
+    <view class="discovery-backdrop" bindtap="handleDiscoveryClose"></view>
+    <view class="discovery-content" catchtap="noop">
+      <text class="discovery-title">What did you find?</text>
+      <view class="choice-row">
+        <button class="choice" bindtap="handleNewCat"><view class="choice-icon"><image src="/assets/icons/search-white.png" /></view><text>New Cat</text></button>
+        <button class="choice" bindtap="handleStatusUpdate"><view class="choice-icon status"><image src="/assets/icons/camera.png" /></view><text>Status Update</text></button>
+      </view>
+      <button size="mini" class="discovery-close" aria-label="Close Discovery" bindtap="handleDiscoveryClose"><image src="/assets/icons/close-white.png" /></button>
+    </view>
+  </view>
 </view>
